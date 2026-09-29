@@ -10,18 +10,22 @@ def solve(i,j, now_sum):
     if (i,j) == (N-1, N-1):
         # 내가 현재까지 거친 숫자들의 합이 최소인가??
         # now_sum이 최소인지 확인
+        answer = min(answer, now_sum)
         return
 
     # 재귀 호출
     # 다음단계로 갈때 선택가능한 경우의 수 2가지(오른쪽, 아래)
     # d:0 오른쪽 / d:1 아래
     for d in range(2):
-        ni =
-        nj =
+        ni = i +di[d]
+        nj = j +dj[d]
         if is_valid(ni,nj):
             # 다음 단계로
             # 다음 위치로 이동하면서 다음위치에 있는 숫자 더하기
             solve(ni,nj,now_sum + matrix[ni][nj])
+
+def is_valid(i, j):
+    return 0 <= i < N and 0 <= j < N
 
 T = int(input())
 

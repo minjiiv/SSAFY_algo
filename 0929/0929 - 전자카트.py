@@ -1,0 +1,29 @@
+# 현재 방번호 :now
+# 내가 지금까지 들른 방번호 모음 : visited
+# 내가 지금까지 사용한 에너지 사용량 :e
+
+def solve(now, visited, e):
+    # 종료 조건
+    if len(visited) == N:
+        return
+
+    # 재귀 호출
+    # 내가 지금까지 들린적 없는 구역 선택해서 이동
+    for i in range(N):
+        # 내가 i번 구역을 간 적이 없다면
+        if i not in visited:
+            # i번 구역으로 이동, i번 방문 목록에 추가, now -> i에너지 사용량 더하기
+            solve(i, visited + [i], e + Energy[now][i])
+
+
+
+T = int(input())
+
+for tc in range(1, T + 1):
+    # 구역의 개수
+    N = int(input())
+
+    # 이동하면서 사용하는 배터리 양
+    # Energy[i][j] => i번 구역에서 j번 구역으로 가는데 소비하는 에너지 양
+    # Energy[i][j] != Energy[j][i] 반드시 같진 않음
+    Energy = [list(map(int, input().split())) for _ in range(N)]
