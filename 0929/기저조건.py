@@ -1,5 +1,5 @@
 def KFC(x):
-    if x ==2:
+    if x ==6:
         return
 
     print(x)
