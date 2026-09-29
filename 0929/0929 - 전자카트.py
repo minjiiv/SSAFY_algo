@@ -3,8 +3,12 @@
 # 내가 지금까지 사용한 에너지 사용량 :e
 
 def solve(now, visited, e):
+    global answer
     # 종료 조건
     if len(visited) == N:
+        e += Energy[now][0]
+
+        answer = min(answer,e)
         return
 
     # 재귀 호출
@@ -27,3 +31,10 @@ for tc in range(1, T + 1):
     # Energy[i][j] => i번 구역에서 j번 구역으로 가는데 소비하는 에너지 양
     # Energy[i][j] != Energy[j][i] 반드시 같진 않음
     Energy = [list(map(int, input().split())) for _ in range(N)]
+
+
+    answer = 10000
+
+    solve(0,[0],0)
+
+    print(f'#{tc} {answer}')
