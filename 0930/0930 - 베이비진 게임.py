@@ -41,4 +41,5 @@ for tc in range(1, T+1):
         if answer != 0:
             break
 
+
     print(f"#{tc} {answer}")
