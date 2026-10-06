@@ -33,10 +33,10 @@ def find_set2(x):
     # x가 집합의 대표가 아니면 경로 압축
     if x != p[x]:
         # 경로 압축
-        p[x] = find_set2(x)
+        p[x] = find_set2(p[x])
     # 집합의 대표라면 바로 return하면 됨
-    else:
-        return p[x]
+
+    return p[x]
 
 
 
@@ -92,7 +92,16 @@ def union2(x, y):
 # print(find_set(6))
 
 
-for i in range(1, 6):
-    union(i + 1, i)
 
+union2(5,6)
+union2(1,2)
+union2(3,4)
+union2(3,6)
+union2(1,6)
+
+# 경로 압축 전
+print(p)
+for i in range(1,6):
+    find_set2(i)
+# 경로 압축 후
 print(p)
