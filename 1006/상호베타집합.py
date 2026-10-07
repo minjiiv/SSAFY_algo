@@ -70,7 +70,7 @@ def union2(x, y):
     # 합칠 때 작은 집합을 큰 집합에 합치자.
     # 두 집합의 랭크를 비교해서 더 큰 쪽을 대표로 하겠다.
     # 그렇게 하면 큰 집합의 랭크는 변화가 없다.
-    if rank[king_x] < rank[king_y]:
+    if rank[king_x] > rank[king_y]:
         p[king_y] = king_x
     else:
         p[king_x] = king_y
