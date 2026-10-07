@@ -41,4 +41,5 @@ for tc in range(1, T + 1):
 
             if cnt == V:
                 break
+
     print(f"#{tc} {MIN}")
