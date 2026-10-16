@@ -14,12 +14,10 @@ for tc in range(1, T+1):
                 next_pos = i
 
         if next_pos == pos:
-            pos += K
+            pos = min(pos+K, N-1)
+            break
         else:
             pos = next_pos
-
-        pos = min(pos, N-1)
-
 
     print(f"#{tc} {pos+1}")
 
